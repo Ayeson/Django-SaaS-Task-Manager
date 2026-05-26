@@ -1,0 +1,264 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container min-vh-100 d-flex align-items-center justify-content-center">
+
+  <div class="glass register-card p-4 p-lg-5">
+
+    <!-- Header -->
+    <div class="text-center mb-4">
+
+      <div class="register-icon mb-3">
+        <i class="bi bi-person-plus-fill"></i>
+      </div>
+
+      <h2 class="gradient-text fw-bold mb-2">
+        Create Account
+      </h2>
+
+      <p class="text-muted small mb-0">
+        Join us and start your journey today
+      </p>
+
+    </div>
+
+    <!-- Errors -->
+    {% if form.errors %}
+    <div class="alert alert-danger border-0 rounded-4 small">
+      Please correct the errors below and try again.
+    </div>
+    {% endif %}
+
+    <!-- Register Form -->
+    <form method="post">
+      {% csrf_token %}
+
+      <!-- Username -->
+      <div class="mb-3">
+        <label class="form-label fw-semibold">
+          Username
+        </label>
+
+        <div class="input-group custom-input">
+                    <span class="input-group-text">
+                        <i class="bi bi-person-fill"></i>
+                    </span>
+
+          <input
+                  type="text"
+                  name="username"
+                  class="form-control"
+                  placeholder="Choose a username"
+                  required
+          >
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div class="mb-3">
+        <label class="form-label fw-semibold">
+          Email Address
+        </label>
+
+        <div class="input-group custom-input">
+                    <span class="input-group-text">
+                        <i class="bi bi-envelope-fill"></i>
+                    </span>
+
+          <input
+                  type="email"
+                  name="email"
+                  class="form-control"
+                  placeholder="Enter your email"
+                  required
+          >
+        </div>
+      </div>
+
+      <!-- Password -->
+      <div class="mb-3">
+        <label class="form-label fw-semibold">
+          Password
+        </label>
+
+        <div class="input-group custom-input">
+                    <span class="input-group-text">
+                        <i class="bi bi-lock-fill"></i>
+                    </span>
+
+          <input
+                  type="password"
+                  name="password1"
+                  class="form-control"
+                  placeholder="Create a password"
+                  required
+          >
+        </div>
+      </div>
+
+      <!-- Confirm Password -->
+      <div class="mb-3">
+        <label class="form-label fw-semibold">
+          Confirm Password
+        </label>
+
+        <div class="input-group custom-input">
+                    <span class="input-group-text">
+                        <i class="bi bi-shield-lock-fill"></i>
+                    </span>
+
+          <input
+                  type="password"
+                  name="password2"
+                  class="form-control"
+                  placeholder="Repeat your password"
+                  required
+          >
+        </div>
+      </div>
+
+      <!-- Terms -->
+      <div class="form-check mb-4 small">
+        <input
+                class="form-check-input"
+                type="checkbox"
+                id="terms"
+                required
+        >
+
+        <label class="form-check-label" for="terms">
+          I agree to the
+          <a href="#" class="text-decoration-none">
+            Terms & Conditions
+          </a>
+        </label>
+      </div>
+
+      <!-- Submit -->
+      <button
+              type="submit"
+              class="btn btn-glow w-100 py-2 fw-semibold"
+      >
+        Create Account
+      </button>
+
+    </form>
+
+    <!-- Divider -->
+    <div class="divider my-4">
+      <span>OR</span>
+    </div>
+
+    <!-- Social Signup -->
+    <div class="d-grid gap-2">
+
+      <button class="btn btn-light border rounded-4 py-2">
+        <i class="bi bi-google me-2"></i>
+        Sign up with Google
+      </button>
+
+      <button class="btn btn-dark rounded-4 py-2">
+        <i class="bi bi-github me-2"></i>
+        Sign up with GitHub
+      </button>
+
+    </div>
+
+    <!-- Login Redirect -->
+    <div class="text-center mt-4 small">
+      Already have an account?
+      <a
+              href="{% url 'accounts:login' %}"
+              class="fw-semibold text-decoration-none"
+      >
+        Sign in
+      </a>
+    </div>
+
+  </div>
+</div>
+
+<style>
+  .register-card{
+    width:100%;
+    max-width:480px;
+    border-radius:24px;
+    backdrop-filter: blur(18px);
+  }
+
+  .register-icon{
+    width:72px;
+    height:72px;
+    margin:auto;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:30px;
+    background:linear-gradient(135deg,#6a11cb,#2575fc);
+    color:white;
+    box-shadow:0 10px 30px rgba(37,117,252,.3);
+  }
+
+  .custom-input{
+    border-radius:14px;
+    overflow:hidden;
+  }
+
+  .custom-input .input-group-text{
+    border:none;
+    background:#f8f9fa;
+    padding-inline:16px;
+    border-radius:14px 0 0 14px;
+  }
+
+  .custom-input .form-control{
+    border:none;
+    background:#f8f9fa;
+    padding:14px;
+    border-radius:0 14px 14px 0;
+    box-shadow:none;
+  }
+
+  .custom-input:focus-within{
+    box-shadow:0 0 0 3px rgba(37,117,252,.15);
+  }
+
+  .btn-glow{
+    border:none;
+    border-radius:14px;
+    background:linear-gradient(135deg,#6a11cb,#2575fc);
+    color:white;
+    transition:.3s ease;
+  }
+
+  .btn-glow:hover{
+    transform:translateY(-2px);
+    box-shadow:0 10px 25px rgba(37,117,252,.35);
+    color:white;
+  }
+
+  .divider{
+    position:relative;
+    text-align:center;
+  }
+
+  .divider::before{
+    content:"";
+    position:absolute;
+    top:50%;
+    left:0;
+    width:100%;
+    height:1px;
+    background:#dee2e6;
+  }
+
+  .divider span{
+    position:relative;
+    background:white;
+    padding:0 12px;
+    color:#6c757d;
+    font-size:.85rem;
+  }
+</style>
+{% endblock %}

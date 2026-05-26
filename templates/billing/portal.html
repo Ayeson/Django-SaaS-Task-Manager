@@ -1,0 +1,341 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-4">
+
+  <div class="row g-4">
+
+    <!-- Sidebar -->
+    <div class="col-lg-3">
+      {% include "partials/sidebar.html" %}
+    </div>
+
+    <!-- Main Content -->
+    <div class="col-lg-9">
+
+      <!-- Header -->
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+        <div>
+          <h2 class="gradient-text fw-bold mb-1">
+            Billing & Subscription
+          </h2>
+
+          <p class="text-muted mb-0 small">
+            Manage your subscription, payments and invoices
+          </p>
+        </div>
+
+        <a
+                href="{% url 'billing:pricing' %}"
+                class="btn btn-glow px-4"
+        >
+          <i class="bi bi-stars me-2"></i>
+          Upgrade Plan
+        </a>
+
+      </div>
+
+      <!-- Subscription Card -->
+      <div class="glass billing-card p-4 mb-4">
+
+        <div class="row align-items-center">
+
+          <div class="col-md-8">
+
+            <div class="d-flex align-items-center gap-3 mb-3">
+
+              <div class="plan-icon">
+                <i class="bi bi-credit-card-2-front-fill"></i>
+              </div>
+
+              <div>
+                <h4 class="fw-bold mb-1">
+                  {{ sub.plan }}
+                </h4>
+
+                <span class="badge rounded-pill bg-info-subtle text-info-emphasis px-3 py-2">
+                                    {{ sub.status }}
+                                </span>
+              </div>
+
+            </div>
+
+            <div class="billing-meta">
+
+              <div class="meta-item">
+                                <span class="meta-label">
+                                    Renewal Date
+                                </span>
+
+                <span class="meta-value">
+                                    {{ sub.current_period_end|default:"—" }}
+                                </span>
+              </div>
+
+              <div class="meta-item">
+                                <span class="meta-label">
+                                    Billing Cycle
+                                </span>
+
+                <span class="meta-value">
+                                    Monthly Subscription
+                                </span>
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="col-md-4 text-md-end mt-4 mt-md-0">
+
+            <a
+                    href="{% url 'billing:pricing' %}"
+                    class="btn btn-outline-light rounded-pill px-4"
+            >
+              Change Plan
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Invoice Section -->
+      <div class="glass p-4 invoice-wrapper">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+          <div>
+            <h4 class="fw-bold mb-1">
+              Recent Invoices
+            </h4>
+
+            <p class="text-muted small mb-0">
+              Your payment and billing history
+            </p>
+          </div>
+
+          <div class="invoice-count">
+            {{ invoices|length }} Invoice{{ invoices|length|pluralize }}
+          </div>
+
+        </div>
+
+        <!-- Invoice Table -->
+        <div class="table-responsive">
+
+          <table class="table align-middle modern-table mb-0">
+
+            <thead>
+            <tr>
+              <th>Date</th>
+              <th>Amount</th>
+              <th>Status</th>
+              <th class="text-end">Invoice</th>
+            </tr>
+            </thead>
+
+            <tbody>
+
+            {% for i in invoices %}
+            <tr>
+
+              <td>
+                <div class="fw-semibold">
+                  {{ i.created_at|date:"M d, Y" }}
+                </div>
+              </td>
+
+              <td>
+                                    <span class="fw-bold">
+                                        ${{ i.amount_due|floatformat:2 }}
+                                    </span>
+              </td>
+
+              <td>
+                                    <span class="badge rounded-pill
+                                        {% if i.status == 'paid' %}
+                                            bg-success-subtle text-success
+                                        {% elif i.status == 'open' %}
+                                            bg-warning-subtle text-warning
+                                        {% else %}
+                                            bg-secondary-subtle text-secondary
+                                        {% endif %}
+                                        px-3 py-2">
+
+                                        {{ i.status }}
+
+                                    </span>
+              </td>
+
+              <td class="text-end">
+
+                {% if i.hosted_url %}
+                <a
+                        href="{{ i.hosted_url }}"
+                        target="_blank"
+                        class="btn btn-sm btn-outline-light rounded-pill px-3"
+                >
+                  <i class="bi bi-receipt me-1"></i>
+                  View
+                </a>
+                {% else %}
+                <span class="text-muted small">
+                                        —
+                                    </span>
+                {% endif %}
+
+              </td>
+
+            </tr>
+
+            {% empty %}
+
+            <tr>
+              <td colspan="4" class="text-center py-5">
+
+                <div class="empty-state">
+
+                  <div class="empty-icon mb-3">
+                    <i class="bi bi-receipt-cutoff"></i>
+                  </div>
+
+                  <h5 class="fw-semibold">
+                    No invoices yet
+                  </h5>
+
+                  <p class="text-muted small mb-0">
+                    Your billing history will appear here
+                  </p>
+
+                </div>
+
+              </td>
+            </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<style>
+  .billing-card,
+  .invoice-wrapper{
+    border-radius:24px;
+    backdrop-filter:blur(18px);
+  }
+
+  .plan-icon{
+    width:64px;
+    height:64px;
+    border-radius:18px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:26px;
+    color:white;
+    background:linear-gradient(135deg,#6a11cb,#2575fc);
+    box-shadow:0 10px 25px rgba(37,117,252,.25);
+  }
+
+  .billing-meta{
+    display:flex;
+    gap:40px;
+    flex-wrap:wrap;
+  }
+
+  .meta-item{
+    display:flex;
+    flex-direction:column;
+  }
+
+  .meta-label{
+    font-size:.8rem;
+    color:#9ca3af;
+    margin-bottom:4px;
+  }
+
+  .meta-value{
+    font-weight:600;
+    font-size:.95rem;
+  }
+
+  .btn-glow{
+    border:none;
+    border-radius:14px;
+    background:linear-gradient(135deg,#6a11cb,#2575fc);
+    color:white;
+    transition:.3s ease;
+  }
+
+  .btn-glow:hover{
+    transform:translateY(-2px);
+    box-shadow:0 10px 25px rgba(37,117,252,.35);
+    color:white;
+  }
+
+  .modern-table{
+    color:inherit;
+  }
+
+  .modern-table thead th{
+    border:none;
+    font-size:.82rem;
+    text-transform:uppercase;
+    letter-spacing:.05em;
+    color:#9ca3af;
+    padding-bottom:18px;
+  }
+
+  .modern-table tbody tr{
+    border-top:1px solid rgba(255,255,255,.06);
+    transition:.2s ease;
+  }
+
+  .modern-table tbody tr:hover{
+    background:rgba(255,255,255,.03);
+  }
+
+  .modern-table td{
+    border:none;
+    padding:18px 10px;
+  }
+
+  .invoice-count{
+    font-size:.85rem;
+    color:#9ca3af;
+    background:rgba(255,255,255,.05);
+    padding:8px 14px;
+    border-radius:999px;
+  }
+
+  .empty-state{
+    padding:30px 10px;
+  }
+
+  .empty-icon{
+    width:70px;
+    height:70px;
+    margin:auto;
+    border-radius:20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:30px;
+    background:rgba(255,255,255,.06);
+    color:#9ca3af;
+  }
+</style>
+{% endblock %}

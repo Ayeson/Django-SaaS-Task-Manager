@@ -1,0 +1,35 @@
+/* TaskFlow — Glassmorphism dark theme */
+:root {
+  --bg-0:#070a17;
+  --bg-1:#0a0e1a;
+  --neon:#00d4ff;
+  --pink:#ff50b4;
+  --text:#e6edf7;
+}
+*{font-family:'Inter',system-ui,sans-serif}
+html,body{background:radial-gradient(1200px 600px at 20% -10%,#1a0c3a 0,transparent 60%),radial-gradient(900px 500px at 90% 10%,#082a3a 0,transparent 60%),var(--bg-0);color:var(--text);min-height:100vh}
+a{color:var(--neon)}
+.gradient-text{background:linear-gradient(135deg,#00d4ff,#ff50b4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.glass{background:rgba(255,255,255,.05);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.1);border-radius:16px}
+.glass-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px}
+.glass-nav{background:rgba(10,14,26,.6);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08)}
+.btn{transition:all .3s ease;border-radius:12px}
+.btn-glow{background:linear-gradient(135deg,#00d4ff,#ff50b4);border:none;color:#0a0e1a;font-weight:600;padding:.6rem 1.2rem}
+.btn-glow:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,212,255,.35);color:#0a0e1a}
+.btn-outline-light:hover{transform:translateY(-3px)}
+.sidebar{position:sticky;top:90px}
+.side-link{display:flex;align-items:center;gap:.6rem;padding:.6rem .8rem;border-radius:10px;color:#cfd6e4;text-decoration:none;margin-bottom:.2rem}
+.side-link:hover{background:rgba(255,255,255,.05);color:#fff}
+.stat .display-6{background:linear-gradient(135deg,#00d4ff,#ff50b4);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero{padding:6rem 0}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:#0a0e1a}
+::-webkit-scrollbar-thumb{background:#00d4ff;border-radius:999px}
+.fade-in{opacity:0;transform:translateY(30px);transition:all .6s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+.kanban .col-kanban{min-height:60vh}
+.task{cursor:grab}
+.task:active{cursor:grabbing}
+input.form-control,textarea.form-control,select.form-select{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);color:#fff}
+input.form-control:focus,textarea.form-control:focus,select.form-select:focus{background:rgba(255,255,255,.06);border-color:var(--neon);color:#fff;box-shadow:0 0 0 .2rem rgba(0,212,255,.2)}
+.table{color:var(--text)}

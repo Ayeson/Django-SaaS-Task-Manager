@@ -1,0 +1,308 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+
+  <!-- Hero Section -->
+  <div class="text-center mb-5">
+
+        <span class="feature-badge mb-3">
+            Powerful Productivity Suite
+        </span>
+
+    <h1 class="display-4 fw-bold gradient-text mb-3">
+      Everything you need to scale your workflow
+    </h1>
+
+    <p class="feature-subtitle mx-auto">
+      Built for modern teams that need speed, collaboration,
+      automation, and deep insights — all in one platform.
+    </p>
+
+  </div>
+
+  <!-- Features Grid -->
+  <div class="row g-4">
+
+    <!-- Feature -->
+    <div class="col-lg-4 col-md-6">
+
+      <div class="glass feature-card h-100">
+
+        <div class="feature-icon">
+          <i class="bi bi-folder2-open"></i>
+        </div>
+
+        <h4 class="fw-bold mb-3">
+          Projects & Labels
+        </h4>
+
+        <p class="mb-0">
+          Organize work efficiently using smart labels,
+          project grouping, and advanced categorization.
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- Feature -->
+    <div class="col-lg-4 col-md-6">
+
+      <div class="glass feature-card h-100">
+
+        <div class="feature-icon">
+          <i class="bi bi-kanban-fill"></i>
+        </div>
+
+        <h4 class="fw-bold mb-3">
+          Drag & Drop Kanban
+        </h4>
+
+        <p class="mb-0">
+          Manage tasks visually with smooth drag-and-drop
+          workflow boards optimized for productivity.
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- Feature -->
+    <div class="col-lg-4 col-md-6">
+
+      <div class="glass feature-card h-100">
+
+        <div class="feature-icon">
+          <i class="bi bi-chat-dots-fill"></i>
+        </div>
+
+        <h4 class="fw-bold mb-3">
+          Comments & Attachments
+        </h4>
+
+        <p class="mb-0">
+          Collaborate seamlessly with discussions,
+          file sharing, and contextual task updates.
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- Feature -->
+    <div class="col-lg-4 col-md-6">
+
+      <div class="glass feature-card h-100">
+
+        <div class="feature-icon">
+          <i class="bi bi-clock-history"></i>
+        </div>
+
+        <h4 class="fw-bold mb-3">
+          Activity Timeline
+        </h4>
+
+        <p class="mb-0">
+          Track every action and monitor progress
+          with a clean, real-time activity timeline.
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- Feature -->
+    <div class="col-lg-4 col-md-6">
+
+      <div class="glass feature-card h-100">
+
+        <div class="feature-icon">
+          <i class="bi bi-bar-chart-fill"></i>
+        </div>
+
+        <h4 class="fw-bold mb-3">
+          Analytics Dashboard
+        </h4>
+
+        <p class="mb-0">
+          Gain powerful insights with modern analytics,
+          reporting tools, and productivity metrics.
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- Feature -->
+    <div class="col-lg-4 col-md-6">
+
+      <div class="glass feature-card h-100">
+
+        <div class="feature-icon">
+          <i class="bi bi-bell-fill"></i>
+        </div>
+
+        <h4 class="fw-bold mb-3">
+          Smart Notifications
+        </h4>
+
+        <p class="mb-0">
+          Stay updated instantly through email alerts
+          and real-time WebSocket notifications.
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- Feature -->
+    <div class="col-lg-4 col-md-6">
+
+      <div class="glass feature-card h-100">
+
+        <div class="feature-icon">
+          <i class="bi bi-credit-card-fill"></i>
+        </div>
+
+        <h4 class="fw-bold mb-3">
+          Stripe Subscriptions
+        </h4>
+
+        <p class="mb-0">
+          Manage recurring payments securely with
+          built-in Stripe billing integration.
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- Feature -->
+    <div class="col-lg-4 col-md-6">
+
+      <div class="glass feature-card h-100">
+
+        <div class="feature-icon">
+          <i class="bi bi-code-slash"></i>
+        </div>
+
+        <h4 class="fw-bold mb-3">
+          REST API + Swagger
+        </h4>
+
+        <p class="mb-0">
+          Integrate with ease using secure JWT APIs
+          and interactive Swagger documentation.
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- Feature -->
+    <div class="col-lg-4 col-md-6">
+
+      <div class="glass feature-card h-100">
+
+        <div class="feature-icon">
+          <i class="bi bi-diagram-3-fill"></i>
+        </div>
+
+        <h4 class="fw-bold mb-3">
+          Multi-Tenant Organizations
+        </h4>
+
+        <p class="mb-0">
+          Scale confidently with isolated workspaces
+          and secure organization-based architecture.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<style>
+  .feature-badge{
+    display:inline-block;
+    padding:8px 18px;
+    border-radius:999px;
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.08);
+    color:#94a3b8;
+    font-size:.85rem;
+    font-weight:600;
+  }
+
+  .feature-subtitle{
+    max-width:760px;
+    color:#94a3b8;
+    font-size:1.05rem;
+    line-height:1.8;
+  }
+
+  .feature-card{
+    position:relative;
+    padding:32px 28px;
+    border-radius:28px;
+    overflow:hidden;
+    transition:.35s ease;
+    border:1px solid rgba(255,255,255,.06);
+    backdrop-filter:blur(18px);
+    height:100%;
+  }
+
+  .feature-card:hover{
+    transform:translateY(-8px);
+    border-color:rgba(37,117,252,.25);
+    box-shadow:0 20px 40px rgba(0,0,0,.18);
+  }
+
+  .feature-card::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+            135deg,
+            rgba(106,17,203,.05),
+            rgba(37,117,252,.02)
+    );
+    opacity:0;
+    transition:.35s ease;
+  }
+
+  .feature-card:hover::before{
+    opacity:1;
+  }
+
+  .feature-icon{
+    width:72px;
+    height:72px;
+    border-radius:22px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-bottom:24px;
+    font-size:30px;
+    color:white;
+    background:linear-gradient(135deg,#6a11cb,#2575fc);
+    box-shadow:0 10px 25px rgba(37,117,252,.2);
+  }
+
+  .feature-card h4{
+    font-size:1.2rem;
+    letter-spacing:-0.02em;
+  }
+
+  .feature-card p{
+    color:#94a3b8;
+    line-height:1.7;
+    font-size:.96rem;
+    margin:0;
+  }
+</style>
+{% endblock %}

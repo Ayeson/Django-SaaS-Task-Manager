@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container min-vh-100 d-flex align-items-center justify-content-center">
+
+  <div class="glass logout-card p-4 p-lg-5">
+
+    <!-- Success Icon -->
+    <div class="text-center mb-4">
+      <div class="logout-icon mb-3">
+        <i class="bi bi-check-circle-fill"></i>
+      </div>
+
+      <h2 class="gradient-text fw-bold mb-2">
+        You've Logged Out
+      </h2>
+
+      <p class="text-muted mb-4">
+        You have successfully logged out. See you next time!
+      </p>
+    </div>
+
+    <!-- Login Button -->
+    <a
+            href="{% url 'accounts:login' %}"
+            class="btn btn-glow w-100 py-2 fw-semibold mb-3"
+    >
+      Sign In Again
+    </a>
+
+    <!-- Back to Home -->
+    <a
+            href="/"
+            class="btn btn-outline-secondary w-100 py-2"
+    >
+      Return to Home
+    </a>
+
+  </div>
+</div>
+
+<style>
+  .logout-card {
+    width: 100%;
+    max-width: 450px;
+    border-radius: 24px;
+    backdrop-filter: blur(18px);
+  }
+
+  .logout-icon {
+    width: 70px;
+    height: 70px;
+    margin: auto;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+    box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3);
+  }
+
+  .btn-glow {
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    color: white;
+    transition: 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-glow:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(37, 117, 252, 0.35);
+    color: white;
+  }
+
+  .btn-outline-secondary {
+    text-decoration: none;
+    display: inline-block;
+  }
+</style>
+{% endblock %}

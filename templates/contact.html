@@ -1,0 +1,333 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+
+  <div class="row justify-content-center align-items-center g-5">
+
+    <!-- Left Content -->
+    <div class="col-lg-5">
+
+            <span class="contact-badge mb-3">
+                Contact Support
+            </span>
+
+      <h1 class="display-5 fw-bold gradient-text mb-3">
+        We'd love to hear from you
+      </h1>
+
+      <p class="contact-text mb-4">
+        Have questions, feedback, or need help with your account?
+        Send us a message and our team will get back to you within
+        24 hours.
+      </p>
+
+      <!-- Contact Info -->
+      <div class="contact-info">
+
+        <div class="info-item glass">
+
+          <div class="info-icon">
+            <i class="bi bi-envelope-fill"></i>
+          </div>
+
+          <div>
+            <h6 class="mb-1 fw-semibold">
+              Email Support
+            </h6>
+
+            <p class="mb-0 small">
+              support@taskflow.com
+            </p>
+          </div>
+
+        </div>
+
+        <div class="info-item glass">
+
+          <div class="info-icon">
+            <i class="bi bi-clock-fill"></i>
+          </div>
+
+          <div>
+            <h6 class="mb-1 fw-semibold">
+              Response Time
+            </h6>
+
+            <p class="mb-0 small">
+              Usually within 24 hours
+            </p>
+          </div>
+
+        </div>
+
+        <div class="info-item glass">
+
+          <div class="info-icon">
+            <i class="bi bi-shield-check"></i>
+          </div>
+
+          <div>
+            <h6 class="mb-1 fw-semibold">
+              Trusted Support
+            </h6>
+
+            <p class="mb-0 small">
+              Secure and reliable assistance
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Contact Form -->
+    <div class="col-lg-6">
+
+      <div class="glass contact-card p-4 p-lg-5">
+
+        <div class="mb-4">
+
+          <h3 class="fw-bold mb-2">
+            Send a Message
+          </h3>
+
+          <p class="text-muted mb-0">
+            Fill out the form below and we'll respond shortly.
+          </p>
+
+        </div>
+
+        <form method="post">
+
+          {% csrf_token %}
+
+          <!-- Name -->
+          <div class="mb-3">
+
+            <label class="form-label fw-semibold">
+              Full Name
+            </label>
+
+            <div class="input-group custom-input">
+
+                            <span class="input-group-text">
+                                <i class="bi bi-person-fill"></i>
+                            </span>
+
+              <input
+                      type="text"
+                      class="form-control"
+                      placeholder="Enter your full name"
+                      required
+              >
+
+            </div>
+
+          </div>
+
+          <!-- Email -->
+          <div class="mb-3">
+
+            <label class="form-label fw-semibold">
+              Email Address
+            </label>
+
+            <div class="input-group custom-input">
+
+                            <span class="input-group-text">
+                                <i class="bi bi-envelope-fill"></i>
+                            </span>
+
+              <input
+                      type="email"
+                      class="form-control"
+                      placeholder="Enter your email"
+                      required
+              >
+
+            </div>
+
+          </div>
+
+          <!-- Subject -->
+          <div class="mb-3">
+
+            <label class="form-label fw-semibold">
+              Subject
+            </label>
+
+            <div class="input-group custom-input">
+
+                            <span class="input-group-text">
+                                <i class="bi bi-chat-left-text-fill"></i>
+                            </span>
+
+              <input
+                      type="text"
+                      class="form-control"
+                      placeholder="What's this about?"
+                      required
+              >
+
+            </div>
+
+          </div>
+
+          <!-- Message -->
+          <div class="mb-4">
+
+            <label class="form-label fw-semibold">
+              Message
+            </label>
+
+            <textarea
+                    class="form-control custom-textarea"
+                    rows="6"
+                    placeholder="Write your message here..."
+                    required
+            ></textarea>
+
+          </div>
+
+          <!-- Submit -->
+          <button
+                  type="submit"
+                  class="btn btn-glow w-100 py-3 fw-semibold rounded-pill"
+          >
+            <i class="bi bi-send-fill me-2"></i>
+            Send Message
+          </button>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<style>
+  .contact-badge{
+    display:inline-block;
+    padding:8px 18px;
+    border-radius:999px;
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.08);
+    color:#94a3b8;
+    font-size:.85rem;
+    font-weight:600;
+  }
+
+  .contact-text{
+    color:#94a3b8;
+    font-size:1.05rem;
+    line-height:1.8;
+  }
+
+  .contact-card{
+    border-radius:28px;
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,.06);
+  }
+
+  .contact-info{
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+  }
+
+  .info-item{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    padding:18px;
+    border-radius:20px;
+    transition:.3s ease;
+  }
+
+  .info-item:hover{
+    transform:translateY(-3px);
+    background:rgba(255,255,255,.03);
+  }
+
+  .info-icon{
+    width:52px;
+    height:52px;
+    border-radius:16px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:20px;
+    color:white;
+    background:linear-gradient(135deg,#6a11cb,#2575fc);
+    box-shadow:0 10px 25px rgba(37,117,252,.2);
+  }
+
+  .custom-input{
+    border-radius:16px;
+    overflow:hidden;
+    background:#0f172a;
+    border:1px solid rgba(255,255,255,.06);
+  }
+
+  .custom-input .input-group-text{
+    background:#0f172a;
+    border:none;
+    color:#94a3b8;
+    padding-inline:18px;
+  }
+
+  .custom-input .form-control{
+    background:#0f172a;
+    border:none;
+    color:white;
+    padding:15px;
+    box-shadow:none;
+  }
+
+  .custom-input .form-control::placeholder,
+  .custom-textarea::placeholder{
+    color:#64748b;
+  }
+
+  .custom-input:focus-within,
+  .custom-textarea:focus{
+    border-color:rgba(37,117,252,.4);
+    box-shadow:0 0 0 4px rgba(37,117,252,.12);
+  }
+
+  .custom-textarea{
+    background:#0f172a;
+    border:1px solid rgba(255,255,255,.06);
+    border-radius:16px;
+    color:white;
+    padding:16px;
+    resize:none;
+    transition:.3s ease;
+  }
+
+  .custom-textarea:focus{
+    background:#0f172a;
+    color:white;
+    outline:none;
+  }
+
+  .btn-glow{
+    border:none;
+    background:linear-gradient(135deg,#6a11cb,#2575fc);
+    color:white;
+    transition:.3s ease;
+  }
+
+  .btn-glow:hover{
+    transform:translateY(-2px);
+    box-shadow:0 12px 28px rgba(37,117,252,.3);
+    color:white;
+  }
+</style>
+{% endblock %}

@@ -1,0 +1,511 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+
+  <!-- HERO SECTION -->
+  <section class="hero-section position-relative overflow-hidden">
+
+    <div class="hero-glow hero-glow-1"></div>
+    <div class="hero-glow hero-glow-2"></div>
+
+    <div class="row align-items-center g-5">
+
+      <!-- Left Content -->
+      <div class="col-lg-6">
+
+                <span class="hero-badge mb-4">
+                    🚀 Modern SaaS Task Management
+                </span>
+
+        <h1 class="hero-title fw-bold mb-4">
+          Run your team's work,
+          <span class="gradient-text">
+                        beautifully.
+                    </span>
+        </h1>
+
+        <p class="hero-text mb-5">
+          TaskFlow helps modern teams organize projects,
+          automate workflows, collaborate seamlessly,
+          and scale faster with built-in analytics and
+          subscription billing.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="d-flex flex-wrap gap-3">
+
+          <a
+                  href="{% url 'accounts:register' %}"
+                  class="btn btn-glow btn-lg px-4 rounded-pill"
+          >
+            <i class="bi bi-rocket-takeoff-fill me-2"></i>
+            Start Free
+          </a>
+
+          <a
+                  href="{% url 'billing:pricing' %}"
+                  class="btn btn-outline-light btn-lg px-4 rounded-pill"
+          >
+            <i class="bi bi-grid-fill me-2"></i>
+            See Pricing
+          </a>
+
+        </div>
+
+        <!-- Stats -->
+        <div class="hero-stats mt-5">
+
+          <div class="stat-item">
+            <h3>10K+</h3>
+            <p>Tasks Managed</p>
+          </div>
+
+          <div class="stat-item">
+            <h3>2K+</h3>
+            <p>Active Teams</p>
+          </div>
+
+          <div class="stat-item">
+            <h3>99.9%</h3>
+            <p>Uptime</p>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Right Dashboard Preview -->
+      <div class="col-lg-6">
+
+        <div class="glass dashboard-preview">
+
+          <!-- Top Bar -->
+          <div class="dashboard-header">
+
+            <div class="dots">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+
+            <div class="dashboard-title">
+              TaskFlow Dashboard
+            </div>
+
+          </div>
+
+          <!-- Dashboard Body -->
+          <div class="dashboard-body">
+
+            <!-- Analytics -->
+            <div class="mini-card glass-sm">
+
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <span>Productivity</span>
+                <i class="bi bi-bar-chart-fill"></i>
+              </div>
+
+              <div class="chart-bars">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+
+            </div>
+
+            <!-- Kanban -->
+            <div class="kanban-board">
+
+              <div class="kanban-column">
+
+                <div class="kanban-title">
+                  Todo
+                </div>
+
+                <div class="task-card">
+                  UI Design
+                </div>
+
+                <div class="task-card">
+                  Landing Page
+                </div>
+
+              </div>
+
+              <div class="kanban-column">
+
+                <div class="kanban-title">
+                  In Progress
+                </div>
+
+                <div class="task-card active">
+                  Dashboard API
+                </div>
+
+              </div>
+
+              <div class="kanban-column">
+
+                <div class="kanban-title">
+                  Done
+                </div>
+
+                <div class="task-card">
+                  Billing Setup
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FEATURES SECTION -->
+  <section class="mt-5 pt-5">
+
+    <div class="text-center mb-5">
+
+            <span class="hero-badge mb-3">
+                Powerful Features
+            </span>
+
+      <h2 class="display-5 fw-bold gradient-text mb-3">
+        Built for modern teams
+      </h2>
+
+      <p class="feature-subtitle mx-auto">
+        Everything you need to manage projects,
+        collaborate effectively, and scale operations.
+      </p>
+
+    </div>
+
+    <div class="row g-4">
+
+      <!-- Feature -->
+      <div class="col-lg-4 col-md-6">
+
+        <div class="glass feature-card h-100">
+
+          <div class="feature-icon">
+            <i class="bi bi-kanban-fill"></i>
+          </div>
+
+          <h4 class="fw-bold mb-3">
+            Kanban Workflow
+          </h4>
+
+          <p>
+            Organize projects visually using drag-and-drop
+            task boards, comments, attachments, and timelines.
+          </p>
+
+        </div>
+
+      </div>
+
+      <!-- Feature -->
+      <div class="col-lg-4 col-md-6">
+
+        <div class="glass feature-card h-100">
+
+          <div class="feature-icon">
+            <i class="bi bi-shield-lock-fill"></i>
+          </div>
+
+          <h4 class="fw-bold mb-3">
+            Multi-Tenant Architecture
+          </h4>
+
+          <p>
+            Secure organization-based workspaces with isolated
+            billing, users, projects, and permissions.
+          </p>
+
+        </div>
+
+      </div>
+
+      <!-- Feature -->
+      <div class="col-lg-4 col-md-6">
+
+        <div class="glass feature-card h-100">
+
+          <div class="feature-icon">
+            <i class="bi bi-credit-card-2-front-fill"></i>
+          </div>
+
+          <h4 class="fw-bold mb-3">
+            Stripe Billing
+          </h4>
+
+          <p>
+            Handle subscriptions, invoices, upgrades,
+            and payments seamlessly with Stripe integration.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</div>
+
+<style>
+  .hero-section{
+    padding:80px 0;
+  }
+
+  .hero-badge{
+    display:inline-block;
+    padding:10px 18px;
+    border-radius:999px;
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.08);
+    color:#94a3b8;
+    font-size:.9rem;
+    font-weight:600;
+  }
+
+  .hero-title{
+    font-size:clamp(3rem,6vw,5rem);
+    line-height:1.05;
+    letter-spacing:-0.04em;
+  }
+
+  .hero-text{
+    color:#94a3b8;
+    font-size:1.1rem;
+    line-height:1.9;
+    max-width:620px;
+  }
+
+  .hero-stats{
+    display:flex;
+    gap:40px;
+    flex-wrap:wrap;
+  }
+
+  .stat-item h3{
+    font-size:2rem;
+    font-weight:800;
+    margin-bottom:4px;
+  }
+
+  .stat-item p{
+    margin:0;
+    color:#94a3b8;
+  }
+
+  .hero-glow{
+    position:absolute;
+    width:400px;
+    height:400px;
+    border-radius:50%;
+    filter:blur(120px);
+    opacity:.15;
+    z-index:-1;
+  }
+
+  .hero-glow-1{
+    background:#6a11cb;
+    top:-100px;
+    left:-100px;
+  }
+
+  .hero-glow-2{
+    background:#2575fc;
+    bottom:-100px;
+    right:-100px;
+  }
+
+  /* Dashboard Preview */
+  .dashboard-preview{
+    border-radius:30px;
+    overflow:hidden;
+    border:1px solid rgba(255,255,255,.06);
+    padding:24px;
+    backdrop-filter:blur(20px);
+  }
+
+  .dashboard-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:24px;
+  }
+
+  .dots{
+    display:flex;
+    gap:8px;
+  }
+
+  .dots span{
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:#64748b;
+  }
+
+  .dashboard-title{
+    color:#94a3b8;
+    font-size:.9rem;
+  }
+
+  .dashboard-body{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+  }
+
+  .glass-sm{
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(255,255,255,.04);
+    border-radius:20px;
+    padding:20px;
+  }
+
+  .chart-bars{
+    display:flex;
+    align-items:flex-end;
+    gap:10px;
+    height:120px;
+  }
+
+  .chart-bars span{
+    flex:1;
+    border-radius:12px 12px 0 0;
+    background:linear-gradient(180deg,#6a11cb,#2575fc);
+  }
+
+  .chart-bars span:nth-child(1){height:45%;}
+  .chart-bars span:nth-child(2){height:75%;}
+  .chart-bars span:nth-child(3){height:55%;}
+  .chart-bars span:nth-child(4){height:95%;}
+  .chart-bars span:nth-child(5){height:65%;}
+
+  /* Kanban */
+  .kanban-board{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+  }
+
+  .kanban-column{
+    background:rgba(255,255,255,.03);
+    border-radius:18px;
+    padding:16px;
+  }
+
+  .kanban-title{
+    font-size:.85rem;
+    color:#94a3b8;
+    margin-bottom:16px;
+    font-weight:600;
+  }
+
+  .task-card{
+    background:#0f172a;
+    padding:14px;
+    border-radius:14px;
+    margin-bottom:12px;
+    border:1px solid rgba(255,255,255,.04);
+    font-size:.9rem;
+  }
+
+  .task-card.active{
+    border-color:rgba(37,117,252,.3);
+    background:rgba(37,117,252,.08);
+  }
+
+  /* Features */
+  .feature-subtitle{
+    max-width:700px;
+    color:#94a3b8;
+    font-size:1.05rem;
+    line-height:1.8;
+  }
+
+  .feature-card{
+    padding:32px;
+    border-radius:28px;
+    transition:.35s ease;
+    border:1px solid rgba(255,255,255,.06);
+  }
+
+  .feature-card:hover{
+    transform:translateY(-8px);
+    border-color:rgba(37,117,252,.25);
+    box-shadow:0 20px 40px rgba(0,0,0,.18);
+  }
+
+  .feature-icon{
+    width:72px;
+    height:72px;
+    border-radius:22px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-bottom:24px;
+    font-size:28px;
+    color:white;
+    background:linear-gradient(135deg,#6a11cb,#2575fc);
+    box-shadow:0 10px 25px rgba(37,117,252,.25);
+  }
+
+  .feature-card p{
+    color:#94a3b8;
+    line-height:1.8;
+  }
+
+  /* Buttons */
+  .btn-glow{
+    border:none;
+    background:linear-gradient(135deg,#6a11cb,#2575fc);
+    color:white;
+    transition:.3s ease;
+    box-shadow:0 10px 25px rgba(37,117,252,.18);
+  }
+
+  .btn-glow:hover{
+    transform:translateY(-2px);
+    color:white;
+    box-shadow:0 15px 35px rgba(37,117,252,.35);
+  }
+
+  /* Responsive */
+  @media(max-width:991px){
+
+    .hero-section{
+      text-align:center;
+    }
+
+    .hero-text{
+      margin:auto;
+    }
+
+    .hero-stats{
+      justify-content:center;
+    }
+
+    .kanban-board{
+      grid-template-columns:1fr;
+    }
+
+  }
+</style>
+{% endblock %}

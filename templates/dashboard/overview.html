@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% block content %}
+<div class="row g-4">
+  <div class="col-lg-3">{% include "partials/sidebar.html" %}</div>
+  <div class="col-lg-9">
+    <h2 class="gradient-text fw-bold">Overview</h2>
+    <div class="row g-3 mt-2">
+      <div class="col-md-3"><div class="glass p-3 stat"><div class="text-muted small">Projects</div><div class="display-6">{{ project_count }}</div></div></div>
+      <div class="col-md-3"><div class="glass p-3 stat"><div class="text-muted small">Tasks</div><div class="display-6">{{ task_count }}</div></div></div>
+      <div class="col-md-3"><div class="glass p-3 stat"><div class="text-muted small">Completed</div><div class="display-6">{{ completed }}</div></div></div>
+      <div class="col-md-3"><div class="glass p-3 stat"><div class="text-muted small">Members</div><div class="display-6">—</div></div></div>
+    </div>
+    <div class="row g-3 mt-1">
+      <div class="col-lg-7"><div class="glass p-3"><canvas id="statusChart" height="140"></canvas></div></div>
+      <div class="col-lg-5"><div class="glass p-3">
+        <h6 class="text-uppercase text-muted small">Recent tasks</h6>
+        <ul class="list-unstyled mb-0">
+          {% for t in recent_tasks %}<li class="py-2 border-bottom border-secondary-subtle d-flex justify-content-between"><span>{{ t.title }}</span><span class="badge text-bg-secondary">{{ t.get_status_display }}</span></li>{% empty %}<li class="text-muted">No tasks yet.</li>{% endfor %}
+        </ul></div></div>
+    </div>
+  </div>
+</div>
+{% endblock %}{% block extra_js %}
+<script>
+const ctx=document.getElementById('statusChart');
+new Chart(ctx,{type:'doughnut',data:{labels:{{ chart_labels|safe }},datasets:[{data:{{ chart_values|safe }},backgroundColor:['#00d4ff','#ff50b4','#ffd166','#06d6a0']}]},options:{plugins:{legend:{position:'bottom'}}}});
+</script>{% endblock %}

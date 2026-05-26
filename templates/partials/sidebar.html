@@ -1,0 +1,125 @@
+<aside class="sidebar glass p-3">
+
+  <!-- Header -->
+  <div class="sidebar-header mb-3">
+
+    <div class="d-flex align-items-center gap-2 mb-2">
+      <div class="sidebar-dot"></div>
+      <h6 class="text-uppercase text-muted small mb-0">
+        Workspace
+      </h6>
+    </div>
+
+    <p class="text-muted small mb-0">
+      Navigate your dashboard
+    </p>
+
+  </div>
+
+  <!-- Links -->
+  <div class="sidebar-nav">
+
+    <a class="side-link" href="{% url 'dashboard:overview' %}">
+      <i class="bi bi-grid"></i>
+      <span>Overview</span>
+    </a>
+
+    <a class="side-link" href="{% url 'projects:list' %}">
+      <i class="bi bi-kanban"></i>
+      <span>Projects</span>
+    </a>
+
+    <a class="side-link" href="{% url 'tasks:kanban' %}">
+      <i class="bi bi-card-checklist"></i>
+      <span>Tasks</span>
+    </a>
+
+    <a class="side-link" href="{% url 'dashboard:calendar' %}">
+      <i class="bi bi-calendar3"></i>
+      <span>Calendar</span>
+    </a>
+
+    <a class="side-link" href="{% url 'dashboard:team' %}">
+      <i class="bi bi-people"></i>
+      <span>Team</span>
+    </a>
+
+    <a class="side-link" href="{% url 'dashboard:analytics' %}">
+      <i class="bi bi-graph-up"></i>
+      <span>Analytics</span>
+    </a>
+
+    <a class="side-link" href="{% url 'billing:portal' %}">
+      <i class="bi bi-credit-card"></i>
+      <span>Billing</span>
+    </a>
+
+    <a class="side-link" href="{% url 'dashboard:settings' %}">
+      <i class="bi bi-gear"></i>
+      <span>Settings</span>
+    </a>
+
+  </div>
+
+</aside>
+
+<style>
+  .sidebar{
+    border-radius:24px;
+    position:sticky;
+    top:90px;
+  }
+
+  .sidebar-header{
+    padding-bottom:10px;
+    border-bottom:1px solid rgba(255,255,255,.06);
+  }
+
+  .sidebar-dot{
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#6a11cb,#2575fc);
+    box-shadow:0 0 14px rgba(37,117,252,.4);
+  }
+
+  .sidebar-nav{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    margin-top:12px;
+  }
+
+  .side-link{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:10px 12px;
+    border-radius:14px;
+    color:#cbd5e1;
+    text-decoration:none;
+    transition:.25s ease;
+    font-size:.92rem;
+  }
+
+  .side-link i{
+    font-size:1.05rem;
+    opacity:.9;
+  }
+
+  .side-link:hover{
+    background:rgba(255,255,255,.06);
+    color:#fff;
+    transform:translateX(3px);
+  }
+
+  .side-link.active{
+    background:rgba(37,117,252,.15);
+    color:#fff;
+    border:1px solid rgba(37,117,252,.25);
+  }
+
+  .side-link span{
+    font-weight:500;
+  }
+</style>

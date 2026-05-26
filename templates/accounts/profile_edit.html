@@ -1,0 +1,276 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container py-5">
+
+  <div class="row justify-content-center">
+
+    <div class="col-lg-7">
+
+      <!-- Header -->
+      <div class="mb-4">
+
+        <h2 class="gradient-text fw-bold mb-2">
+          Edit Profile
+        </h2>
+
+        <p class="text-muted">
+          Update your profile information and picture.
+        </p>
+
+      </div>
+
+      <!-- Card -->
+      <div class="glass rounded-3xl p-4 p-lg-5">
+
+        <form method="post" enctype="multipart/form-data">
+
+          {% csrf_token %}
+
+          <!-- Form Fields -->
+          <div class="form-body">
+
+            <!-- Profile Picture -->
+            <div class="form-group mb-4">
+
+              <label class="form-label">Profile Picture</label>
+
+              <div class="profile-upload">
+
+                <div class="preview-container">
+                  {% if profile.profile_picture %}
+                    <img id="previewImage" src="{{ profile.profile_picture.url }}" class="preview-image" alt="Profile">
+                  {% else %}
+                    <div id="previewPlaceholder" class="preview-placeholder">
+                      <i class="bi bi-cloud-upload"></i>
+                      <p>No image yet</p>
+                    </div>
+                  {% endif %}
+                </div>
+
+                <input
+                  type="file"
+                  name="profile_picture"
+                  id="profile_picture"
+                  class="form-control"
+                  accept="image/*"
+                  onchange="previewFile()"
+                >
+
+                <small class="text-muted d-block mt-2">
+                  <i class="bi bi-info-circle me-1"></i>
+                  Recommended: 400x400px, under 5MB
+                </small>
+
+              </div>
+
+            </div>
+
+            <!-- Bio -->
+            <div class="form-group mb-4">
+
+              <label for="id_bio" class="form-label">Bio</label>
+
+              {{ form.bio }}
+
+            </div>
+
+            <!-- Phone -->
+            <div class="form-group mb-4">
+
+              <label for="id_phone" class="form-label">Phone</label>
+
+              {{ form.phone }}
+
+            </div>
+
+            <!-- Location -->
+            <div class="form-group mb-4">
+
+              <label for="id_location" class="form-label">Location</label>
+
+              {{ form.location }}
+
+            </div>
+
+            <!-- Website -->
+            <div class="form-group mb-4">
+
+              <label for="id_website" class="form-label">Website</label>
+
+              {{ form.website }}
+
+            </div>
+
+          </div>
+
+          <!-- Actions -->
+          <div class="d-flex justify-content-between align-items-center mt-6 flex-wrap gap-3">
+
+            <a
+              href="{% url 'accounts:profile' %}"
+              class="btn btn-outline-light rounded-pill px-4"
+            >
+              <i class="bi bi-arrow-left me-2"></i>
+              Back
+            </a>
+
+            <button
+              type="submit"
+              class="btn btn-glow rounded-pill px-5"
+            >
+              <i class="bi bi-check2-circle me-2"></i>
+              Save Changes
+            </button>
+
+          </div>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<style>
+  .glass{
+    border-radius:28px;
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,.06);
+  }
+
+  .form-group{
+    margin-bottom:0;
+  }
+
+  .form-label{
+    display:block;
+    font-weight:600;
+    margin-bottom:8px;
+    color:#cbd5e1;
+    font-size:.95rem;
+  }
+
+  .form-body input[type="text"],
+  .form-body input[type="email"],
+  .form-body input[type="url"],
+  .form-body input[type="tel"],
+  .form-body input[type="file"],
+  .form-body select,
+  .form-body textarea{
+    width:100%;
+    background:#0f172a;
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:12px;
+    padding:12px 14px;
+    color:#f8fafc;
+    outline:none;
+    transition:.3s ease;
+    font-size:.95rem;
+  }
+
+  .form-body input[type="text"]:focus,
+  .form-body input[type="email"]:focus,
+  .form-body input[type="url"]:focus,
+  .form-body input[type="tel"]:focus,
+  .form-body input[type="file"]:focus,
+  .form-body select:focus,
+  .form-body textarea:focus{
+    border-color:rgba(37,117,252,.5);
+    box-shadow:0 0 0 4px rgba(37,117,252,.12);
+  }
+
+  .form-body textarea{
+    min-height:120px;
+    resize:vertical;
+    font-family:inherit;
+  }
+
+  .profile-upload{
+    position:relative;
+  }
+
+  .preview-container{
+    margin-bottom:16px;
+    text-align:center;
+  }
+
+  .preview-image{
+    width:140px;
+    height:140px;
+    border-radius:16px;
+    object-fit:cover;
+    border:2px solid rgba(37,117,252,.2);
+    display:inline-block;
+  }
+
+  .preview-placeholder{
+    width:140px;
+    height:140px;
+    border-radius:16px;
+    border:2px dashed rgba(37,117,252,.3);
+    background:rgba(37,117,252,.05);
+    display:inline-flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    color:#94a3b8;
+    font-size:2rem;
+  }
+
+  .preview-placeholder p{
+    font-size:.85rem;
+    margin:8px 0 0;
+  }
+
+  .btn-glow{
+    border:none;
+    background:linear-gradient(135deg,#6a11cb,#2575fc);
+    color:white;
+    transition:.3s ease;
+    box-shadow:0 10px 25px rgba(37,117,252,.18);
+  }
+
+  .btn-glow:hover{
+    transform:translateY(-2px);
+    color:white;
+    box-shadow:0 15px 35px rgba(37,117,252,.35);
+  }
+
+  .mt-6{
+    margin-top:2rem;
+  }
+</style>
+
+<script>
+  function previewFile(){
+    const file = document.getElementById('profile_picture').files[0];
+    const preview = document.getElementById('previewImage');
+    const placeholder = document.getElementById('previewPlaceholder');
+    
+    if(file){
+      const reader = new FileReader();
+      reader.onload = function(e){
+        if(preview){
+          preview.src = e.target.result;
+        } else {
+          const img = document.createElement('img');
+          img.id = 'previewImage';
+          img.className = 'preview-image';
+          img.src = e.target.result;
+          img.alt = 'Preview';
+          const container = document.querySelector('.preview-container');
+          if(placeholder) placeholder.remove();
+          container.innerHTML = '';
+          container.appendChild(img);
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+  }
+</script>
+{% endblock %}

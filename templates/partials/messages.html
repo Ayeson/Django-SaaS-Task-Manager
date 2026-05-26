@@ -1,0 +1,112 @@
+{% if messages %}
+<div class="messages-container">
+  {% for message in messages %}
+    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert" data-auto-dismiss="5000">
+      <div class="d-flex align-items-center gap-2">
+        {% if message.tags == 'success' %}
+          <i class="bi bi-check-circle-fill"></i>
+        {% elif message.tags == 'error' %}
+          <i class="bi bi-exclamation-circle-fill"></i>
+        {% elif message.tags == 'warning' %}
+          <i class="bi bi-exclamation-triangle-fill"></i>
+        {% else %}
+          <i class="bi bi-info-circle-fill"></i>
+        {% endif %}
+        <span>{{ message }}</span>
+      </div>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+</div>
+
+<style>
+  .messages-container{
+    position:fixed;
+    top:80px;
+    right:20px;
+    z-index:9999;
+    max-width:400px;
+  }
+
+  .alert{
+    background:rgba(15,23,42,.95);
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:12px;
+    backdrop-filter:blur(18px);
+    color:#f8fafc;
+    padding:14px 16px;
+    margin-bottom:12px;
+    box-shadow:0 8px 32px rgba(0,0,0,.3);
+    animation:slideIn .3s ease;
+  }
+
+  @keyframes slideIn{
+    from{
+      transform:translateX(400px);
+      opacity:0;
+    }
+    to{
+      transform:translateX(0);
+      opacity:1;
+    }
+  }
+
+  .alert-success{
+    border-color:rgba(34,197,94,.3);
+  }
+
+  .alert-success{
+    --bs-alert-bg:rgba(34,197,94,.1);
+    --bs-alert-border-color:rgba(34,197,94,.3);
+    --bs-alert-color:#4ade80;
+  }
+
+  .alert-error{
+    --bs-alert-bg:rgba(239,68,68,.1);
+    --bs-alert-border-color:rgba(239,68,68,.3);
+    --bs-alert-color:#f87171;
+  }
+
+  .alert-warning{
+    --bs-alert-bg:rgba(245,158,11,.1);
+    --bs-alert-border-color:rgba(245,158,11,.3);
+    --bs-alert-color:#fbbf24;
+  }
+
+  .alert-info{
+    --bs-alert-bg:rgba(59,130,246,.1);
+    --bs-alert-border-color:rgba(59,130,246,.3);
+    --bs-alert-color:#60a5fa;
+  }
+
+  .btn-close-white{
+    filter:invert(1);
+    opacity:.7;
+  }
+
+  .btn-close-white:hover{
+    opacity:1;
+  }
+
+  @media(max-width:576px){
+    .messages-container{
+      left:10px;
+      right:10px;
+      max-width:none;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function(){
+    const alerts = document.querySelectorAll('[data-auto-dismiss]');
+    alerts.forEach(alert => {
+      const dismissTime = parseInt(alert.getAttribute('data-auto-dismiss'));
+      setTimeout(() => {
+        const bsAlert = new bootstrap.Alert(alert);
+        bsAlert.close();
+      }, dismissTime);
+    });
+  });
+</script>
+{% endif %}
